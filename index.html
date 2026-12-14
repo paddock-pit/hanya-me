@@ -7,7 +7,7 @@
 (function(){
   var SRC = 'https://yvan.love/';
   fetch(SRC + 'index.html', { cache: 'no-cache' }).then(function(r){ return r.text(); }).then(function(html){
-    html = html.replace('src="config.js"', 'src="' + SRC + 'config.js"').replace('src="app.js"', 'src="' + SRC + 'app.js"');
+    html = html.replace(/src="((?:config|app)\.js[^"]*)"/g, 'src="' + SRC + '$1"');
     document.open(); document.write(html); document.close();
   }).catch(function(){ document.body.innerHTML = '<p style="color:#ccc;font:14px sans-serif;padding:40px">잠깐 연결이 안 돼요. 새로고침해 주세요.</p>'; });
 })();
